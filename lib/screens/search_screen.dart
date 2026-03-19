@@ -83,7 +83,7 @@ class _SearchScreenState extends State<SearchScreen> {
                 child: _loading
                     ? ListView.separated(
                         itemCount: 4,
-                        separatorBuilder: (_, __) => const SizedBox(height: 14),
+                        separatorBuilder: (_, _) => const SizedBox(height: 14),
                         itemBuilder: (_, _) => const ArticleCardShimmer(),
                       )
                     : _results.isEmpty
