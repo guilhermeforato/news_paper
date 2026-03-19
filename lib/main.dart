@@ -7,7 +7,7 @@ Future<void> main() async {
 
   await EnvService.load();
 
-  print('API KEY: ${EnvService.newsApiKey}');
+  debugPrint('API KEY: ${EnvService.newsApiKey}');
 
   runApp(const NewspaperApp());
 }
