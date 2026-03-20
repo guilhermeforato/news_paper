@@ -51,18 +51,20 @@ class ArticleCard extends StatelessWidget {
                         height: 1.2,
                       ),
                     ),
-                    Padding(padding: EdgeInsetsGeometry.only(top: 6),
-                      child: Text(
-                      article.description,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 13,
-                        height: 1.3,
-                        color: Colors.black.withValues(alpha: 0.58),
-                        fontWeight: FontWeight.w500,
+                    Expanded(
+                      child: Padding(padding: EdgeInsetsGeometry.only(top: 6),
+                        child: Text(
+                        article.description,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 13,
+                          height: 1.3,
+                          color: Colors.black.withValues(alpha: 0.58),
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
-                    ),
+                      ),
                     ),
                     const Spacer(),
                     Text(article.sourceName,
