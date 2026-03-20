@@ -53,7 +53,7 @@ class ArticleCard extends StatelessWidget {
                     ),
                     Padding(padding: EdgeInsetsGeometry.only(top: 6),
                       child: Text(
-                      article.description ?? 'Sem descrição disponível.',
+                      article.description,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
@@ -65,8 +65,7 @@ class ArticleCard extends StatelessWidget {
                     ),
                     ),
                     const Spacer(),
-                    Text(
-                      article.sourceName ?? 'Fonte desconhecida',
+                    Text(article.sourceName,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
@@ -87,8 +86,8 @@ class ArticleCard extends StatelessWidget {
 }
 
 class _ArticleImage extends StatelessWidget {
-  final String? imageUrl;
-  const _ArticleImage({this.imageUrl});
+  final String imageUrl;
+  const _ArticleImage({required this.imageUrl});
 
   @override
   Widget build(BuildContext context) {
@@ -97,13 +96,12 @@ class _ArticleImage extends StatelessWidget {
       child: SizedBox(
         width: 100,
         height: 100,
-        child: imageUrl == null || imageUrl!.isEmpty
-            ? Container(
+        child: imageUrl.isEmpty ? Container(
           color: const Color(0xFFF1F2F6),
           child: const Icon(Icons.image_not_supported_outlined),
         )
             : CachedNetworkImage(
-          imageUrl: imageUrl!,
+          imageUrl: imageUrl,
           fit: BoxFit.cover,
           placeholder: (context, url) => Container(
             color: const Color(0xFFF1F2F6),

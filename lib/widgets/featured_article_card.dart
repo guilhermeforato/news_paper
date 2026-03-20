@@ -20,32 +20,30 @@ class FeaturedArticleCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(22),
             child: AspectRatio(
               aspectRatio: 16 / 10,
-              child: article.imageUrl == null || article.imageUrl!.isEmpty
-                  ? Container(
-                      color: const Color(0xFFE9ECF3),
-                      child: const Center(
-                        child: Icon(
-                          Icons.image_not_supported_outlined,
-                          size: 34,
-                        ),
-                      ),
-                    )
-                  : CachedNetworkImage(
-                      imageUrl: article.imageUrl!,
-                      fit: BoxFit.cover,
-                      placeholder: (context, url) => Container(
-                        color: const Color(0xFFE9ECF3),
-                        child: const Center(
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        ),
-                      ),
-                      errorWidget: (context, url, error) => Container(
-                        color: const Color(0xFFE9ECF3),
-                        child: const Center(
-                          child: Icon(Icons.broken_image_outlined, size: 34),
-                        ),
-                      ),
-                    ),
+              child: article.imageUrl.isEmpty ? Container(
+                color: const Color(0xFFE9ECF3),
+                child: const Center(
+                  child: Icon(
+                    Icons.image_not_supported_outlined,
+                    size: 34,
+                  ),
+                ),
+              ) : CachedNetworkImage(
+                imageUrl: article.imageUrl,
+                fit: BoxFit.cover,
+                placeholder: (context, url) => Container(
+                  color: const Color(0xFFE9ECF3),
+                  child: const Center(
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  ),
+                ),
+                errorWidget: (context, url, error) => Container(
+                  color: const Color(0xFFE9ECF3),
+                  child: const Center(
+                    child: Icon(Icons.broken_image_outlined, size: 34),
+                  ),
+                ),
+              ),
             ),
           ),
           Padding(
@@ -63,8 +61,7 @@ class FeaturedArticleCard extends StatelessWidget {
           ),
           Padding(
             padding: EdgeInsetsGeometry.only(top: 8),
-            child: Text(
-              article.sourceName ?? 'Fonte desconhecida',
+            child: Text(article.sourceName,
               style: TextStyle(
                 fontSize: 12.5,
                 fontWeight: FontWeight.w600,

@@ -51,9 +51,9 @@ class FavoritesScreenState extends State<FavoritesScreen> {
   }
 
   Future<void> _removeFavorite(Article article) async {
-    if (article.url == null) return;
+    if (article.url.isEmpty) return;
 
-    await _favoritesService.removeFavorite(article.url!);
+    await _favoritesService.removeFavorite(article.url);
 
     final updated = await _favoritesService.getFavorites();
 

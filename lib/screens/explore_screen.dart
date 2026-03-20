@@ -142,7 +142,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
     });
 
     try {
-      final articles = await _newsService.getTopHeadlines(
+      final List<Article> articles = await _newsService.getTopHeadlines(
         page: 1,
         pageSize: _pageSize,
       );

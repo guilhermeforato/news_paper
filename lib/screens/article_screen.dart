@@ -23,9 +23,9 @@ class _ArticleScreenState extends State<ArticleScreen> {
   }
 
   Future<void> _checkFavorite() async {
-    if (widget.article.url == null) return;
+    if (widget.article.url.isEmpty) return;
 
-    final result = await _favoritesService.isFavorite(widget.article.url!);
+    final result = await _favoritesService.isFavorite(widget.article.url);
 
     setState(() {
       _isFavorite = result;
@@ -39,8 +39,7 @@ class _ArticleScreenState extends State<ArticleScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            if (widget.article.imageUrl != null &&
-                widget.article.imageUrl!.isNotEmpty)
+            if (widget.article.imageUrl.isNotEmpty)
               Stack(
                 children: [
                   ClipRRect(
@@ -48,7 +47,7 @@ class _ArticleScreenState extends State<ArticleScreen> {
                       bottom: Radius.circular(26),
                     ),
                     child: CachedNetworkImage(
-                      imageUrl: widget.article.imageUrl!,
+                      imageUrl: widget.article.imageUrl,
                       width: double.infinity,
                       height: 260,
                       fit: BoxFit.cover,
@@ -68,7 +67,7 @@ class _ArticleScreenState extends State<ArticleScreen> {
                           color: Colors.white,
                         ),
                         onPressed: () async {
-                          if (widget.article.url == null) return;
+                          if (widget.article.url.isEmpty) return;
 
                           await _favoritesService.toggleFavorite(
                             widget.article,
@@ -101,10 +100,9 @@ class _ArticleScreenState extends State<ArticleScreen> {
                       padding: EdgeInsetsGeometry.only(top: 12),
                       child: Text(
                         [
-                          widget.article.sourceName ?? 'Fonte desconhecida',
-                          if (widget.article.author != null &&
-                              widget.article.author!.isNotEmpty)
-                            widget.article.author!,
+                          widget.article.sourceName,
+                          if (widget.article.author.isNotEmpty)
+                            widget.article.author,
                         ].join(' • '),
                         style: TextStyle(
                           color: Colors.black.withValues(alpha: 0.55),
@@ -115,9 +113,8 @@ class _ArticleScreenState extends State<ArticleScreen> {
                     Padding(
                       padding: EdgeInsetsGeometry.only(top: 18),
                       child: Text(
-                        widget.article.content ??
-                            widget.article.description ??
-                            'Conteúdo não disponível.',
+                        widget.article.content.isEmpty ?
+                          widget.article.description : widget.article.content,
                         style: const TextStyle(fontSize: 16, height: 1.6),
                       ),
                     ),
