@@ -1,17 +1,20 @@
 import 'dart:convert';
+import 'package:flutter/cupertino.dart';
 import 'package:http/http.dart' as http;
-import 'package:newspaper/services/env_service.dart';
 import '../models/article.dart';
 
 class NewsService {
+  static const String _newsApiKey = String.fromEnvironment('NEWS_API_KEY');
   static const String _baseUrl = 'https://newsapi.org/v2';
 
   Future<List<Article>> getTopHeadlines({
     int page = 1,
     int pageSize = 10,
   }) async {
+    debugPrint(String.fromEnvironment('NEWS_API_KEY'));
     final uri = Uri.parse(
-      '$_baseUrl/top-headlines?country=us&page=$page&pageSize=$pageSize&apiKey=${EnvService.newsApiKey}',
+      '$_baseUrl/top-headlines?country=us&page='
+      '$page&pageSize=$pageSize&apiKey=$_newsApiKey',
     );
 
     final response = await http.get(uri);
@@ -30,7 +33,7 @@ class NewsService {
 
   Future<List<Article>> searchNews(String query) async {
     final uri = Uri.parse(
-      '$_baseUrl/everything?q=$query&sortBy=publishedAt&apiKey=${EnvService.newsApiKey}',
+      '$_baseUrl/everything?q=$query&sortBy=publishedAt&apiKey=$_newsApiKey',
     );
 
     final response = await http.get(uri);

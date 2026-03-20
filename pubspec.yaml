@@ -63,9 +63,7 @@ flutter:
   # the material Icons class.
   uses-material-design: true
   assets:
-    - .env
     - assets/images/new_logo.png
-    - env.json
 
   # To add assets to your application, add an assets section, like this:
   # assets:

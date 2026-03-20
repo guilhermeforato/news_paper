@@ -1,14 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:newspaper/services/env_service.dart';
 import 'screens/home_shell.dart';
 
-Future<void> main() async {
+void main() {
   WidgetsFlutterBinding.ensureInitialized();
-
-  await EnvService.load();
-
-  debugPrint('API KEY: ${EnvService.newsApiKey}');
-
   runApp(const NewspaperApp());
 }
 
