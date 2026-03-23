@@ -1,24 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:newspaper/widgets/shimmer_box.dart';
+import 'article_card_shell.dart';
 
 class ArticleCardShimmer extends StatelessWidget {
   const ArticleCardShimmer({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        boxShadow: [
-          BoxShadow(
-            blurRadius: 18,
-            offset: const Offset(0, 10),
-            color: Colors.black.withValues(alpha: 0.06),
-          ),
-        ],
-      ),
+    return ArticleCardShell(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

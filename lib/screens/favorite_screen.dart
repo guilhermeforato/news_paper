@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/article.dart';
 import '../services/favorites_service.dart';
-import '../widgets/article_card.dart';
+import '../widgets/article_card/article_card.dart';
 import 'article_screen.dart';
 
 class FavoritesScreen extends StatefulWidget {

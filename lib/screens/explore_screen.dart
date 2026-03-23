@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import '../models/article.dart';
 import '../services/news_service.dart';
-import '../widgets/article_card.dart';
+import '../widgets/article_card/article_card.dart';
 import '../widgets/featured_article_card.dart';
 import 'article_screen.dart';
 import 'search_screen.dart';
-import '../widgets/article_card_shimmer.dart';
+import '../widgets/article_card/article_card_shimmer.dart';
 import '../widgets/featured_article_card_shimmer.dart';
 
 class ExploreScreen extends StatefulWidget {

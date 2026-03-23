@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import '../models/article.dart';
+import '../../models/article.dart';
+import 'article_card_shell.dart';
 import 'article_image.dart';
 
 class ArticleCard extends StatelessWidget {
@@ -16,19 +17,7 @@ class ArticleCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(18),
-          boxShadow: [
-            BoxShadow(
-              blurRadius: 18,
-              offset: const Offset(0, 10),
-              color: Colors.black.withValues(alpha: 0.06),
-            ),
-          ],
-        ),
+      child: ArticleCardShell(
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: 12,
