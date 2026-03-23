@@ -4,12 +4,12 @@ import '../models/article.dart';
 
 class ArticleCard extends StatelessWidget {
   final Article article;
-  final VoidCallback? onTap;
+  final VoidCallback onTap;
 
   const ArticleCard({
     super.key,
     required this.article,
-    this.onTap,
+    required this.onTap,
   });
 
   @override
@@ -107,7 +107,9 @@ class _ArticleImage extends StatelessWidget {
           fit: BoxFit.cover,
           placeholder: (context, url) => Container(
             color: const Color(0xFFF1F2F6),
-            child: const Center(child: CircularProgressIndicator(strokeWidth: 2)),
+            child: const Center(
+              child: CircularProgressIndicator(strokeWidth: 2)
+            ),
           ),
           errorWidget: (context, url, error) => Container(
             color: const Color(0xFFF1F2F6),
