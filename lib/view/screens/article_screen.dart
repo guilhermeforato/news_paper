@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:newspaper/view/widgets/image_placeholder.dart';
 import '../../models/article.dart';
 import '../../services/favorites_service.dart';
 import '../../util/cores.dart';
@@ -52,6 +53,8 @@ class _ArticleScreenState extends State<ArticleScreen> {
                       width: double.infinity,
                       height: 260,
                       fit: BoxFit.cover,
+                      errorWidget: (context, url, error) =>
+                        const ImagePlaceholder(),
                     ),
                   ),
                   Positioned(
