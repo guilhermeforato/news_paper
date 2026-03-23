@@ -14,8 +14,7 @@ class FeaturedArticleCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      borderRadius: BorderRadius.circular(22),
+    return GestureDetector(
       onTap: onTap,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -51,7 +50,7 @@ class FeaturedArticleCard extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: EdgeInsetsGeometry.only(top: 12),
+            padding: const EdgeInsets.only(top: 12),
             child: Text(
               article.title,
               maxLines: 2,
@@ -64,7 +63,7 @@ class FeaturedArticleCard extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: EdgeInsetsGeometry.only(top: 8),
+            padding: const EdgeInsets.only(top: 8),
             child: Text(article.sourceName,
               style: TextStyle(
                 fontSize: 12.5,
