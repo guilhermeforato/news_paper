@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../util/cores.dart';
+import '../shadows/bottom_box_shadow.dart';
 import 'explore_screen.dart';
 import 'favorite_screen.dart';
 
@@ -54,10 +55,9 @@ class _HomeShellState extends State<HomeShell> {
         decoration: BoxDecoration(
           color: Colors.white,
           boxShadow: [
-            BoxShadow(
+            BottomBoxShadow(
               blurRadius: 20,
-              offset: const Offset(0, -4),
-              color: Cores.boxShadow,
+              offset: const Offset(0, -4)
             ),
           ],
         ),

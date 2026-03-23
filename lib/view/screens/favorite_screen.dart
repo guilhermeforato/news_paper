@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../models/article.dart';
 import '../../services/favorites_service.dart';
 import '../../util/cores.dart';
+import '../shadows/bottom_box_shadow.dart';
 import '../widgets/article_card/article_card.dart';
 import 'article_screen.dart';
 
@@ -174,11 +175,7 @@ class FavoritesScreenState extends State<FavoritesScreen> {
                 color: Colors.white,
                 shape: BoxShape.circle,
                 boxShadow: [
-                  BoxShadow(
-                    blurRadius: 18,
-                    offset: const Offset(0, 10),
-                    color: Cores.boxShadow,
-                  ),
+                  BottomBoxShadow(),
                 ],
               ),
               child: const Icon(
