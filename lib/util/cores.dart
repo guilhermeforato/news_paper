@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 class Cores {
-  Cores._();
 
   // Brand
   static const Color primary = Color(0xFF2D6BFF);

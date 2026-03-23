@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../util/cores.dart';
+import '../../util/cores.dart';
 
 class ImagePlaceholder extends StatelessWidget {
   final Widget child;

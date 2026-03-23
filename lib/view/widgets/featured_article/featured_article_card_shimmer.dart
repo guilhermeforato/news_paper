@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:newspaper/widgets/shimmer_box.dart';
+import '../shimmer_box.dart';
 import 'featured_article_card_shell.dart';
 
 class FeaturedArticleCardShimmer extends StatelessWidget {

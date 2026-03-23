@@ -1,8 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import '../models/article.dart';
-import '../services/favorites_service.dart';
-import '../util/cores.dart';
+import '../../models/article.dart';
+import '../../services/favorites_service.dart';
+import '../../util/cores.dart';
 
 class ArticleScreen extends StatefulWidget {
   final Article article;

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../util/cores.dart';
+import '../../util/cores.dart';
 import 'explore_screen.dart';
 import 'favorite_screen.dart';
 

@@ -1,6 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import '../../util/cores.dart';
+import '../../../util/cores.dart';
 
 class ArticleImage extends StatelessWidget {
   final String imageUrl;

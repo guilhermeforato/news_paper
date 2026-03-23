@@ -1,7 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import '../../models/article.dart';
-import '../../util/cores.dart';
+import '../../../models/article.dart';
+import '../../../util/cores.dart';
 import '../image_placeholder.dart';
 import 'featured_article_card_shell.dart';
 

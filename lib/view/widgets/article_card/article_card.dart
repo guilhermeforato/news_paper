@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../models/article.dart';
-import '../../util/cores.dart';
+import '../../../models/article.dart';
+import '../../../util/cores.dart';
 import 'article_card_content.dart';
 import 'article_card_shell.dart';
 import 'article_image.dart';

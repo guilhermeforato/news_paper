@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import '../models/article.dart';
-import '../services/news_service.dart';
-import '../util/cores.dart';
+import '../../models/article.dart';
+import '../../services/news_service.dart';
+import '../../util/cores.dart';
 import '../widgets/article_card/article_card.dart';
 import '../widgets/article_card/article_card_shimmer.dart';
 import 'article_screen.dart';

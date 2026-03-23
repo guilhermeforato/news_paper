@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:newspaper/widgets/shimmer_box.dart';
+import '../shimmer_box.dart';
 import 'article_card_content.dart';
 import 'article_card_shell.dart';
 

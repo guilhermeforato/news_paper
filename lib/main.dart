@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'screens/home_shell.dart';
+import 'view/screens/home_shell.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();

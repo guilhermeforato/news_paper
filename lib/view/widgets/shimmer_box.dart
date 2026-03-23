@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
-import '../util/cores.dart';
+import '../../util/cores.dart';
 
 class ShimmerBox extends StatelessWidget {
   final double height;

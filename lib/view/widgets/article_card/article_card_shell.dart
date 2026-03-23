@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../util/cores.dart';
+import '../../../util/cores.dart';
 
 class ArticleCardShell extends StatelessWidget {
   final Widget child;
