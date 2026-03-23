@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../models/article.dart';
+import 'article_card_content.dart';
 import 'article_card_shell.dart';
 import 'article_image.dart';
 
@@ -24,12 +25,9 @@ class ArticleCard extends StatelessWidget {
           children: [
             ArticleImage(imageUrl: article.imageUrl),
             Expanded(
-              child: SizedBox(
-                height: 110,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: 6,
-                  children: [
+              child: ArticleCardContent(
+                spacing: 6,
+                children: [
                     Text(article.title,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
@@ -63,7 +61,6 @@ class ArticleCard extends StatelessWidget {
                   ],
                 ),
               ),
-            ),
           ],
         ),
       ),

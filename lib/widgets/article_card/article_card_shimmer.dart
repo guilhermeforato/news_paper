@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:newspaper/widgets/shimmer_box.dart';
+import 'article_card_content.dart';
 import 'article_card_shell.dart';
 
 class ArticleCardShimmer extends StatelessWidget {
   const ArticleCardShimmer({super.key});
+
+  final double _featuredArticleSize = 100;
 
   @override
   Widget build(BuildContext context) {
@@ -13,18 +16,15 @@ class ArticleCardShimmer extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(14),
-            child: const ShimmerBox(
-              width: 100,
-              height: 100,
+            child: ShimmerBox(
+              width: _featuredArticleSize,
+              height: _featuredArticleSize,
             ),
           ),
           const SizedBox(width: 12),
           Expanded(
-            child: SizedBox(
-              height: 100,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: const [
+            child: ArticleCardContent(
+              children: const [
                   ShimmerBox(height: 16),
                   SizedBox(height: 8),
                   ShimmerBox(height: 16, width: 180),
@@ -36,7 +36,6 @@ class ArticleCardShimmer extends StatelessWidget {
                   ShimmerBox(height: 10, width: 90),
                 ],
               ),
-            ),
           ),
         ],
       ),
