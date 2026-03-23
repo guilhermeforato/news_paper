@@ -52,7 +52,7 @@ class ArticleCard extends StatelessWidget {
                       ),
                     ),
                     Expanded(
-                      child: Padding(padding: EdgeInsetsGeometry.only(top: 6),
+                      child: Padding(padding: const EdgeInsets.only(top: 6),
                         child: Text(
                         article.description,
                         maxLines: 2,
