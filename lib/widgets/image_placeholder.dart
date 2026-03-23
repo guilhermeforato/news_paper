@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../util/cores.dart';
 
 class ImagePlaceholder extends StatelessWidget {
   final Widget child;
@@ -11,7 +12,7 @@ class ImagePlaceholder extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: const Color(0xFFE9ECF3),
+      color: Cores.imagePlaceholder,
       child: Center(child: child),
     );
   }

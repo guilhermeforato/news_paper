@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../models/article.dart';
+import '../../util/cores.dart';
 import 'article_card_content.dart';
 import 'article_card_shell.dart';
 import 'article_image.dart';
@@ -44,7 +45,7 @@ class ArticleCard extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 13,
                           height: 1.3,
-                          color: Colors.black.withValues(alpha: 0.58),
+                          color: Cores.textDescription,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -54,7 +55,7 @@ class ArticleCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: 12,
-                        color: Colors.black.withValues(alpha: 0.45),
+                        color: Cores.textMuted,
                         fontWeight: FontWeight.w700,
                       ),
                     ),

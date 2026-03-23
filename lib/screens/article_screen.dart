@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import '../models/article.dart';
 import '../services/favorites_service.dart';
+import '../util/cores.dart';
 
 class ArticleScreen extends StatefulWidget {
   final Article article;
@@ -35,7 +36,7 @@ class _ArticleScreenState extends State<ArticleScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF4F5F8),
+      backgroundColor: Cores.screenBackground,
       body: SafeArea(
         child: Column(
           children: [
@@ -58,7 +59,7 @@ class _ArticleScreenState extends State<ArticleScreen> {
                     right: 16,
                     child: Container(
                       decoration: BoxDecoration(
-                        color: Colors.black.withValues(alpha: 0.45),
+                        color: Cores.textMuted,
                         shape: BoxShape.circle,
                       ),
                       child: IconButton(
@@ -105,7 +106,7 @@ class _ArticleScreenState extends State<ArticleScreen> {
                             widget.article.author,
                         ].join(' • '),
                         style: TextStyle(
-                          color: Colors.black.withValues(alpha: 0.55),
+                          color: Cores.textSecondary,
                           fontWeight: FontWeight.w600,
                         ),
                       ),

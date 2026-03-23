@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/article.dart';
 import '../services/favorites_service.dart';
+import '../util/cores.dart';
 import '../widgets/article_card/article_card.dart';
 import 'article_screen.dart';
 
@@ -67,7 +68,7 @@ class FavoritesScreenState extends State<FavoritesScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF4F5F8),
+      backgroundColor: Cores.screenBackground,
       body: SafeArea(
         child: _isLoading
             ? const Center(child: CircularProgressIndicator())
@@ -96,7 +97,7 @@ class FavoritesScreenState extends State<FavoritesScreen> {
                             style: TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
-                              color: Colors.black.withValues(alpha: 0.50),
+                              color: Cores.textSource,
                             ),
                           ),
                         ),
@@ -131,7 +132,7 @@ class FavoritesScreenState extends State<FavoritesScreen> {
                                 top: 10,
                                 right: 10,
                                 child: Material(
-                                  color: Colors.black.withValues(alpha: 0.45),
+                                  color: Cores.textMuted,
                                   shape: const CircleBorder(),
                                   child: InkWell(
                                     customBorder: const CircleBorder(),
@@ -176,14 +177,14 @@ class FavoritesScreenState extends State<FavoritesScreen> {
                   BoxShadow(
                     blurRadius: 18,
                     offset: const Offset(0, 10),
-                    color: Colors.black.withValues(alpha: 0.06),
+                    color: Cores.boxShadow,
                   ),
                 ],
               ),
               child: const Icon(
                 Icons.bookmark_border_rounded,
                 size: 36,
-                color: Color(0xFF2D6BFF),
+                color: Cores.primary,
               ),
             ),
             Padding(
@@ -202,7 +203,7 @@ class FavoritesScreenState extends State<FavoritesScreen> {
                 style: TextStyle(
                   fontSize: 14,
                   height: 1.4,
-                  color: Colors.black.withValues(alpha: 0.55),
+                  color: Cores.textSecondary,
                   fontWeight: FontWeight.w500,
                 ),
               ),

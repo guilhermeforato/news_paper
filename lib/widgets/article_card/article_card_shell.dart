@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../util/cores.dart';
 
 class ArticleCardShell extends StatelessWidget {
   final Widget child;
@@ -15,7 +16,7 @@ class ArticleCardShell extends StatelessWidget {
           BoxShadow(
             blurRadius: 18,
             offset: const Offset(0, 10),
-            color: Colors.black.withValues(alpha: 0.06),
+            color: Cores.boxShadow,
           ),
         ],
       ),

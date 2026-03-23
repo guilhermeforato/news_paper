@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/article.dart';
 import '../services/news_service.dart';
+import '../util/cores.dart';
 import '../widgets/article_card/article_card.dart';
 import '../widgets/featured_article/featured_article_card.dart';
 import 'article_screen.dart';
@@ -38,7 +39,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF4F5F8),
+      backgroundColor: Cores.screenBackground,
       body: SafeArea(
         child: _isLoading
             ? _buildLoadingState()
