@@ -1,7 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import '../models/article.dart';
-import 'image_placeholder.dart';
+import '../../models/article.dart';
+import '../image_placeholder.dart';
+import 'featured_article_card_shell.dart';
 
 class FeaturedArticleCard extends StatelessWidget {
   final Article article;
@@ -10,35 +11,30 @@ class FeaturedArticleCard extends StatelessWidget {
   const FeaturedArticleCard({
     super.key,
     required this.article,
-    required this.onTap
+    required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(22),
-            child: AspectRatio(
-              aspectRatio: 16 / 10,
-              child: article.imageUrl.isEmpty ? const ImagePlaceholder()
-                  : CachedNetworkImage(
-                imageUrl: article.imageUrl,
-                fit: BoxFit.cover,
-                placeholder: (context, url) => const ImagePlaceholder(
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                ),
-                errorWidget: (context, url, error) => const ImagePlaceholder(),
-              ),
+      child: FeaturedArticleCardShell(
+        image: AspectRatio(
+          aspectRatio: 16 / 10,
+          child: article.imageUrl.isEmpty ? const ImagePlaceholder()
+              : CachedNetworkImage(
+            imageUrl: article.imageUrl,
+            fit: BoxFit.cover,
+            placeholder: (context, url) => const ImagePlaceholder(
+              child: CircularProgressIndicator(strokeWidth: 2),
             ),
+            errorWidget: (context, url, error) => const ImagePlaceholder(),
           ),
+        ),
+        children: [
           Padding(
             padding: const EdgeInsets.only(top: 12),
-            child: Text(
-              article.title,
+            child: Text(article.title,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
