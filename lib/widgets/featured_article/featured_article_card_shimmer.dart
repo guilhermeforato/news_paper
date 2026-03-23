@@ -5,18 +5,28 @@ import 'featured_article_card_shell.dart';
 class FeaturedArticleCardShimmer extends StatelessWidget {
   const FeaturedArticleCardShimmer({super.key});
 
+  static const SizedBox _gap = SizedBox(height: 8);
+
   @override
   Widget build(BuildContext context) {
-    return const FeaturedArticleCardShell(
-      image: ShimmerBox(height: 220, width: double.infinity),
+    return FeaturedArticleCardShell(
+      image: const ShimmerBox(height: 220, width: double.infinity),
       children: [
-        SizedBox(height: 12),
-        ShimmerBox(height: 18),
-        SizedBox(height: 8),
-        ShimmerBox(height: 18, width: 220),
-        SizedBox(height: 8),
-        ShimmerBox(height: 12, width: 110),
+        const SizedBox(height: 12),
+        const _ShimmerLine18(),
+        _gap,
+        const _ShimmerLine18(width: 220),
+        _gap,
+        const ShimmerBox(height: 12, width: 110),
       ],
     );
   }
+}
+
+class _ShimmerLine18 extends StatelessWidget {
+  final double? width;
+  const _ShimmerLine18({this.width});
+
+  @override
+  Widget build(BuildContext context) => ShimmerBox(height: 18, width: width);
 }
