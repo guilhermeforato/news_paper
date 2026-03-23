@@ -69,11 +69,9 @@ class _ArticleScreenState extends State<ArticleScreen> {
                       ),
                       onPressed: () async {
                         if (widget.article.url.isEmpty) return;
-
                         await _favoritesService.toggleFavorite(
                           widget.article,
                         );
-
                         setState(() {
                           _isFavorite = !_isFavorite;
                         });
@@ -85,12 +83,11 @@ class _ArticleScreenState extends State<ArticleScreen> {
             ),
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(18, 18, 18, 24),
+                padding: const EdgeInsets.all(18).copyWith(bottom: 24),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      widget.article.title,
+                    Text(widget.article.title,
                       style: const TextStyle(
                         fontSize: 28,
                         fontWeight: FontWeight.w900,
