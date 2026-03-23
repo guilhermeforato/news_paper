@@ -66,7 +66,6 @@ class ArticleCard extends StatelessWidget {
                       ),
                       ),
                     ),
-                    const Spacer(),
                     Text(article.sourceName,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
