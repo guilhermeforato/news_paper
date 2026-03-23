@@ -29,9 +29,7 @@ class _ArticleScreenState extends State<ArticleScreen> {
 
     final result = await _favoritesService.isFavorite(widget.article.url);
 
-    setState(() {
-      _isFavorite = result;
-    });
+    setState(()  => _isFavorite = result);
   }
 
   @override
@@ -41,51 +39,50 @@ class _ArticleScreenState extends State<ArticleScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            if (widget.article.imageUrl.isNotEmpty)
-              Stack(
-                children: [
-                  ClipRRect(
-                    borderRadius: const BorderRadius.vertical(
-                      bottom: Radius.circular(26),
+            if (widget.article.imageUrl.isNotEmpty) Stack(
+              children: [
+                ClipRRect(
+                  borderRadius: const BorderRadius.vertical(
+                    bottom: Radius.circular(26),
+                  ),
+                  child: CachedNetworkImage(
+                    imageUrl: widget.article.imageUrl,
+                    width: double.infinity,
+                    height: 260,
+                    fit: BoxFit.cover,
+                    errorWidget: (context, url, error) =>
+                      const ImagePlaceholder(),
+                  ),
+                ),
+                Align(
+                  alignment: Alignment.topRight,
+                  child: Container(
+                    margin: EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: Cores.textMuted,
+                      shape: BoxShape.circle,
                     ),
-                    child: CachedNetworkImage(
-                      imageUrl: widget.article.imageUrl,
-                      width: double.infinity,
-                      height: 260,
-                      fit: BoxFit.cover,
-                      errorWidget: (context, url, error) =>
-                        const ImagePlaceholder(),
+                    child: IconButton(
+                      icon: Icon(
+                        _isFavorite ? Icons.bookmark : Icons.bookmark_border,
+                        color: Colors.white,
+                      ),
+                      onPressed: () async {
+                        if (widget.article.url.isEmpty) return;
+
+                        await _favoritesService.toggleFavorite(
+                          widget.article,
+                        );
+
+                        setState(() {
+                          _isFavorite = !_isFavorite;
+                        });
+                      },
                     ),
                   ),
-                  Positioned(
-                    top: 16,
-                    right: 16,
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: Cores.textMuted,
-                        shape: BoxShape.circle,
-                      ),
-                      child: IconButton(
-                        icon: Icon(
-                          _isFavorite ? Icons.bookmark : Icons.bookmark_border,
-                          color: Colors.white,
-                        ),
-                        onPressed: () async {
-                          if (widget.article.url.isEmpty) return;
-
-                          await _favoritesService.toggleFavorite(
-                            widget.article,
-                          );
-
-                          setState(() {
-                            _isFavorite = !_isFavorite;
-                          });
-                        },
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+                ),
+              ],
+            ),
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(18, 18, 18, 24),
