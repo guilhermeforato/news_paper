@@ -1,6 +1,6 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import '../models/article.dart';
+import 'article_image.dart';
 
 class ArticleCard extends StatelessWidget {
   final Article article;
@@ -32,7 +32,7 @@ class ArticleCard extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _ArticleImage(imageUrl: article.imageUrl),
+            ArticleImage(imageUrl: article.imageUrl),
             const SizedBox(width: 12),
             Expanded(
               child: SizedBox(
@@ -79,40 +79,6 @@ class ArticleCard extends StatelessWidget {
               ),
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _ArticleImage extends StatelessWidget {
-  final String imageUrl;
-  const _ArticleImage({required this.imageUrl});
-
-  @override
-  Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(14),
-      child: SizedBox(
-        width: 100,
-        height: 100,
-        child: imageUrl.isEmpty ? Container(
-          color: const Color(0xFFF1F2F6),
-          child: const Icon(Icons.image_not_supported_outlined),
-        )
-            : CachedNetworkImage(
-          imageUrl: imageUrl,
-          fit: BoxFit.cover,
-          placeholder: (context, url) => Container(
-            color: const Color(0xFFF1F2F6),
-            child: const Center(
-              child: CircularProgressIndicator(strokeWidth: 2)
-            ),
-          ),
-          errorWidget: (context, url, error) => Container(
-            color: const Color(0xFFF1F2F6),
-            child: const Icon(Icons.broken_image_outlined),
-          ),
         ),
       ),
     );
