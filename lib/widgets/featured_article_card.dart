@@ -4,9 +4,13 @@ import '../models/article.dart';
 
 class FeaturedArticleCard extends StatelessWidget {
   final Article article;
-  final VoidCallback? onTap;
+  final VoidCallback onTap;
 
-  const FeaturedArticleCard({super.key, required this.article, this.onTap});
+  const FeaturedArticleCard({
+    super.key,
+    required this.article,
+    required this.onTap
+  });
 
   @override
   Widget build(BuildContext context) {
