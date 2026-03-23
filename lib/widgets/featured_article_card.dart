@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import '../models/article.dart';
+import 'image_placeholder.dart';
 
 class FeaturedArticleCard extends StatelessWidget {
   final Article article;
@@ -23,29 +24,14 @@ class FeaturedArticleCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(22),
             child: AspectRatio(
               aspectRatio: 16 / 10,
-              child: article.imageUrl.isEmpty ? Container(
-                color: const Color(0xFFE9ECF3),
-                child: const Center(
-                  child: Icon(
-                    Icons.image_not_supported_outlined,
-                    size: 34,
-                  ),
-                ),
-              ) : CachedNetworkImage(
+              child: article.imageUrl.isEmpty ? const ImagePlaceholder()
+                  : CachedNetworkImage(
                 imageUrl: article.imageUrl,
                 fit: BoxFit.cover,
-                placeholder: (context, url) => Container(
-                  color: const Color(0xFFE9ECF3),
-                  child: const Center(
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  ),
+                placeholder: (context, url) => const ImagePlaceholder(
+                  child: CircularProgressIndicator(strokeWidth: 2),
                 ),
-                errorWidget: (context, url, error) => Container(
-                  color: const Color(0xFFE9ECF3),
-                  child: const Center(
-                    child: Icon(Icons.broken_image_outlined, size: 34),
-                  ),
-                ),
+                errorWidget: (context, url, error) => const ImagePlaceholder(),
               ),
             ),
           ),
