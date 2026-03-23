@@ -6,16 +6,20 @@ class FeaturedArticleCardShimmer extends StatelessWidget {
   const FeaturedArticleCardShimmer({super.key});
 
   static const SizedBox _gap = SizedBox(height: 8);
+  static const double _featuredArticleImageHeight = 220;
 
   @override
   Widget build(BuildContext context) {
     return FeaturedArticleCardShell(
-      image: const ShimmerBox(height: 220, width: double.infinity),
+      image: const ShimmerBox(
+        height: _featuredArticleImageHeight,
+        width: double.infinity
+      ),
       children: [
         const SizedBox(height: 12),
         const _ShimmerLine18(),
         _gap,
-        const _ShimmerLine18(width: 220),
+        const _ShimmerLine18(width: _featuredArticleImageHeight),
         _gap,
         const ShimmerBox(height: 12, width: 110),
       ],
