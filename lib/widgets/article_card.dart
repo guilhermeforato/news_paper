@@ -31,17 +31,16 @@ class ArticleCard extends StatelessWidget {
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 12,
           children: [
             ArticleImage(imageUrl: article.imageUrl),
-            const SizedBox(width: 12),
             Expanded(
               child: SizedBox(
                 height: 100,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      article.title,
+                    Text(article.title,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
