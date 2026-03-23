@@ -16,14 +16,14 @@ class SearchScreen extends StatefulWidget {
 class _SearchScreenState extends State<SearchScreen> {
   final TextEditingController _controller = TextEditingController();
   final NewsService _newsService = NewsService();
+  final SizedBox _separator = const SizedBox(height: 14);
 
   List<Article> _results = [];
   bool _loading = false;
   String _query = '';
 
   Future<void> _search() async {
-    final query = _controller.text.trim();
-
+    final String query = _controller.text.trim();
     if (query.isEmpty) return;
 
     setState(() {
@@ -81,40 +81,28 @@ class _SearchScreenState extends State<SearchScreen> {
             Expanded(
               child: Padding(
                 padding: const EdgeInsetsGeometry.only(top: 16),
-                child: _loading
-                    ? ListView.separated(
-                        itemCount: 4,
-                        separatorBuilder: (_, _) => const SizedBox(height: 14),
-                        itemBuilder: (_, _) => const ArticleCardShimmer(),
-                      )
-                    : _results.isEmpty
-                    ? Center(
-                        child: Text(
-                          _query.isEmpty
-                              ? 'Pesquise por notícias' // mudar deixar mais bonito
-                              : 'Nenhum resultado encontrado',
-                        ),
-                      )
-                    : ListView.separated(
-                        itemCount: _results.length,
-                        separatorBuilder: (_, _) => const SizedBox(height: 14),
-                        itemBuilder: (context, index) {
-                          final article = _results[index];
-
-                          return ArticleCard(
-                            article: article,
-                            onTap: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (_) =>
-                                      ArticleScreen(article: article),
-                                ),
-                              );
-                            },
-                          );
-                        },
-                      ),
+                child: _loading ? ListView.separated(
+                  itemCount: 4,
+                  separatorBuilder: (_, _) => _separator,
+                  itemBuilder: (_, _) => const ArticleCardShimmer(),
+                ) : _results.isEmpty ? Center(
+                  child: Text(_query.isEmpty
+                    ? 'Pesquise por notícias' // mudar deixar mais bonito
+                    : 'Nenhum resultado encontrado',
+                  ),
+                ) : ListView.separated(
+                  itemCount: _results.length,
+                  separatorBuilder: (_, _) => _separator,
+                  itemBuilder: (context, index) {
+                    final article = _results[index];
+                    return ArticleCard(
+                      article: article,
+                      onTap: () => Navigator.push(context, MaterialPageRoute(
+                        builder: (_) => ArticleScreen(article: article),
+                      )),
+                    );
+                  },
+                ),
               ),
             ),
           ],
