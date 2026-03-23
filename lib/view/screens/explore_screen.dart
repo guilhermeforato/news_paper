@@ -44,9 +44,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
       backgroundColor: Cores.screenBackground,
       body: SafeArea(
         child: _isLoading ? _buildLoadingState()
-          : _articles.isEmpty
-          ? const Center(child: Text('Nenhuma notícia encontrada'))
-          : _buildContent(context),
+            : _articles.isEmpty
+            ? const Center(child: Text('Nenhuma notícia encontrada'))
+            : _buildContent(context),
       ),
     );
   }
@@ -62,15 +62,14 @@ class _ExploreScreenState extends State<ExploreScreen> {
   Widget _buildContent(BuildContext context) {
     final Article featured = _articles.first;
     final List<Article> others =
-      _articles.length > 1 ? _articles.sublist(1) : <Article>[];
-    final int totalItems = 1 + others.length + (_isLoadingMore ? 1 : 0);
+    _articles.length > 1 ? _articles.sublist(1) : <Article>[];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
           padding: EdgeInsets.fromLTRB(
-            18, _topRightPadding, _topRightPadding, 0
+              18, _topRightPadding, _topRightPadding, 0
           ),
           child: Row(
             children: [
@@ -90,43 +89,28 @@ class _ExploreScreenState extends State<ExploreScreen> {
           ),
         ),
         Expanded(
-          child: ListView.separated(
+          child: ListView(
             controller: _scrollController,
             padding: EdgeInsets.all(_separatorHeight).copyWith(top: 0),
-            itemCount: totalItems,
-            separatorBuilder: (_, index) =>
-              SizedBox(height: index == 0 ? _separatorHeight : 14),
-            itemBuilder: (context, index) {
-              if (index == 0) {
-                return FeaturedArticleCard(
-                  article: featured,
-                  onTap: () {
-                    Navigator.push(context,
-                      MaterialPageRoute(
-                        builder: (_) => ArticleScreen(article: featured),
-                      ),
-                    );
-                  },
-                );
-              }
-
-              final newsIndex = index - 1;
-
-              if (newsIndex < others.length) {
-                final article = others[newsIndex];
-                return ArticleCard(
+            children: [
+              FeaturedArticleCard(
+                topPadding: _separatorHeight,
+                article: featured,
+                onTap: () => Navigator.push(context, MaterialPageRoute(
+                  builder: (_) => ArticleScreen(article: featured),
+                )),
+              ),
+              for(final article in others) Padding(
+                padding: const EdgeInsets.only(top: 14),
+                child: ArticleCard(
                   article: article,
-                  onTap: () {
-                    Navigator.push(context,
-                      MaterialPageRoute(
-                        builder: (_) => ArticleScreen(article: article),
-                      ),
-                    );
-                  },
-                );
-              }
-              return const ArticleCardShimmer();
-            },
+                  onTap: () => Navigator.push(context, MaterialPageRoute(
+                    builder: (_) => ArticleScreen(article: article),
+                  )),
+                ),
+              ),
+              // const ArticleCardShimmer(),
+            ],
           ),
         ),
       ],
