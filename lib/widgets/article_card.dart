@@ -36,9 +36,10 @@ class ArticleCard extends StatelessWidget {
             ArticleImage(imageUrl: article.imageUrl),
             Expanded(
               child: SizedBox(
-                height: 100,
+                height: 110,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 6,
                   children: [
                     Text(article.title,
                       maxLines: 2,
@@ -50,9 +51,7 @@ class ArticleCard extends StatelessWidget {
                       ),
                     ),
                     Expanded(
-                      child: Padding(padding: const EdgeInsets.only(top: 6),
-                        child: Text(
-                        article.description,
+                      child: Text(article.description,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -61,7 +60,6 @@ class ArticleCard extends StatelessWidget {
                           color: Colors.black.withValues(alpha: 0.58),
                           fontWeight: FontWeight.w500,
                         ),
-                      ),
                       ),
                     ),
                     Text(article.sourceName,
