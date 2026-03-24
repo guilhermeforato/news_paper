@@ -21,6 +21,8 @@ class _SearchScreenState extends State<SearchScreen> {
   final SizedBox _separator = const SizedBox(height: 14);
   final StreamController<String> _queryController = StreamController<String>();
   late final Stream<List<Article>> _resultsStream;
+  List<Article>? _initialResults;
+  Timer? _debounce;
 
   @override
   void initState() {
@@ -29,9 +31,14 @@ class _SearchScreenState extends State<SearchScreen> {
       (MultiStreamController<List<Article>> controller) async {
         final List<Article> initial =
           await _newsService.getTopHeadlines(page: 1, pageSize: 10);
+        _initialResults = initial;
         controller.add(initial);
 
         await for (final String query in _queryController.stream) {
+          if (query.isEmpty) {
+            controller.add(_initialResults!);
+            continue;
+          }
           final List<Article> results = await _newsService.searchNews(query);
           controller.add(results);
         }
@@ -40,16 +47,23 @@ class _SearchScreenState extends State<SearchScreen> {
     );
   }
 
-  void _search() {
-    final String query = _valueController.text.trim();
-    if (query.isEmpty) return;
-    _queryController.add(query);
+  void _onTextChanged(String value) {
+    _debounce?.cancel();
+    if (value.trim().isEmpty) {
+      if (_initialResults != null) _queryController.add('');
+      return;
+    }
+    _debounce = Timer(
+      const Duration(milliseconds: 500),
+      () => _queryController.add(value.trim()),
+    );
   }
 
   @override
   void dispose() {
     _valueController.dispose();
     _queryController.close();
+    _debounce?.cancel();
     super.dispose();
   }
 
@@ -64,15 +78,10 @@ class _SearchScreenState extends State<SearchScreen> {
           children: [
             TextField(
               controller: _valueController,
-              textInputAction: TextInputAction.search,
-              onSubmitted: (_) => _search(),
+              onChanged: _onTextChanged,
               decoration: InputDecoration(
                 hintText: 'Digite um tema...',
                 prefixIcon: const Icon(Icons.search),
-                suffixIcon: IconButton(
-                  onPressed: _search,
-                  icon: const Icon(Icons.arrow_forward),
-                ),
                 filled: true,
                 fillColor: Colors.white,
                 border: OutlineInputBorder(
