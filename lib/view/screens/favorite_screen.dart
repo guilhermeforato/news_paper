@@ -19,6 +19,7 @@ class FavoritesScreenState extends State<FavoritesScreen> {
   List<Article> _favorites = []; // Lista de notícias favoritas carregadas
   bool _isLoading = true;
 
+
   // Reatualiza a tela de favoritos, útil para ser chamada após adicionar ou
   // remover um favorito em outras telas
   Future<void> get refreshFavorites async => await _loadFavorites();
@@ -153,8 +154,9 @@ class FavoritesScreenState extends State<FavoritesScreen> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Container(
-              width: 84,
-              height: 84,
+              // width: 84,
+              // height: 84,
+              padding: EdgeInsets.all(24),
               decoration: BoxDecoration(
                 color: Colors.white,
                 shape: BoxShape.circle,
@@ -169,23 +171,19 @@ class FavoritesScreenState extends State<FavoritesScreen> {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.only(top: 18),
-              child: const Text(
-                'Nenhum favorito ainda',
+              padding: const EdgeInsets.only(top: 18, bottom: 8),
+              child: const Text('Nenhum favorito ainda',
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.only(top: 8),
-              child: Text('Salve notícias para encontrá-las aqui depois.',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 14,
-                  height: 1.4,
-                  color: Cores.textSecondary,
-                  fontWeight: FontWeight.w500,
-                ),
+            Text('Salve notícias para encontrá-las aqui depois.',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 14,
+                height: 1.4,
+                color: Cores.textSecondary,
+                fontWeight: FontWeight.w500,
               ),
             ),
           ],
