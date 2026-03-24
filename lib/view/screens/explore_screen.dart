@@ -28,28 +28,27 @@ class _ExploreScreenState extends State<ExploreScreen> {
     ),
   );
 
-  List<Article> _articles = [];
-  bool _isLoading = true;
-
   final int _pageSize = 10;
   final double _topRightPadding = 20;
   final double _separatorHeight = 18;
-
-  @override
-  void initState() {
-    super.initState();
-    _loadInitialArticles();
-  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Cores.screenBackground,
       body: SafeArea(
-        child: _isLoading ? _buildLoadingState()
-          : _articles.isEmpty
-          ? const Center(child: Text('Nenhuma notícia encontrada'))
-          : _buildContent(context),
+        child: FutureBuilder<List<Article>>(
+          future: _loadInitialArticles(),
+          builder: (context, asyncSnapshot) =>
+            switch(asyncSnapshot.connectionState) {
+              ConnectionState.waiting || ConnectionState.active =>
+                _buildLoadingState(),
+              ConnectionState.none => const Center(
+                child: Text('Nenhuma notícia encontrada')
+              ),
+              ConnectionState.done => _buildContent(context),
+            }
+        ),
       ),
     );
   }
@@ -72,8 +71,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
           child: Row(
             children: [
               const Expanded(
-                child: Text(
-                  'Notícias',
+                child: Text('Notícias',
                   style: TextStyle(fontSize: 32, fontWeight: FontWeight.w900),
                 ),
               ),
@@ -87,34 +85,32 @@ class _ExploreScreenState extends State<ExploreScreen> {
           ),
         ),
         Expanded(
-          child: Padding(
-            padding: EdgeInsets.all(_separatorHeight).copyWith(top: 0),
-            child: PagingListener(
-              controller: _pagingController,
-              builder: (context, state, fetchNextPage) =>
-                PagedListView<int, Article>(
-                  state: state,
-                  fetchNextPage: fetchNextPage,
-                  builderDelegate: PagedChildBuilderDelegate(
-                    itemBuilder: (context, item, index) {
-                      if (index == 0) {
-                        return FeaturedArticleCard(
-                          topPadding: _separatorHeight,
-                          article: item,
-                          onTap: () => _pushArticlePage(item),
-                        );
-                      }
-                      return Padding(
-                        padding: const EdgeInsets.only(top: 14),
-                        child: ArticleCard(
-                          article: item,
-                          onTap: () => _pushArticlePage(item),
-                        ),
+          child: PagingListener(
+            controller: _pagingController,
+            builder: (context, state, fetchNextPage) =>
+              PagedListView<int, Article>(
+                state: state,
+                padding: EdgeInsets.all(_separatorHeight).copyWith(top: 0),
+                fetchNextPage: fetchNextPage,
+                builderDelegate: PagedChildBuilderDelegate(
+                  itemBuilder: (context, item, index) {
+                    if (index == 0) {
+                      return FeaturedArticleCard(
+                        topPadding: _separatorHeight,
+                        article: item,
+                        onTap: () => _pushArticlePage(item),
                       );
                     }
-                  ),
+                    return Padding(
+                      padding: const EdgeInsets.only(top: 14),
+                      child: ArticleCard(
+                        article: item,
+                        onTap: () => _pushArticlePage(item),
+                      ),
+                    );
+                  }
                 ),
-            ),
+              ),
           ),
         ),
       ],
@@ -125,38 +121,23 @@ class _ExploreScreenState extends State<ExploreScreen> {
     PageNavigation(context).pushArticlePage(article);
   }
 
-  Future<void> _loadInitialArticles() async {
-    setState(() {
-      _isLoading = true;
-    });
+  Future<List<Article>> _loadInitialArticles() async {
     try {
-      final List<Article> articles = await _newsService.getTopHeadlines(
+      return await _newsService.getTopHeadlines(
         page: 1,
         pageSize: _pageSize,
       );
-      setState(() {
-        _articles = articles;
-        _isLoading = false;
-      });
     } catch (e) {
-      setState(() {
-        _isLoading = false;
-      });
+      debugPrint('Erro ao carregar notícias: $e');
+      return [];
     }
   }
 
-  Widget _buildLoadingState() {
-    return ListView.separated(
-      padding: const EdgeInsets.fromLTRB(18, 20, 18, 18),
-      itemCount: 5,
-      separatorBuilder: (_, index) =>
-          SizedBox(height: index == 0 ? 18 : 14),
-      itemBuilder: (context, index) {
-        if (index == 0) {
-          return const FeaturedArticleCardShimmer();
-        }
-        return const ArticleCardShimmer();
-      },
-    );
-  }
+  Widget _buildLoadingState() => ListView.separated(
+    padding: const EdgeInsets.fromLTRB(18, 20, 18, 18),
+    itemCount: 5,
+    separatorBuilder: (_, index) => SizedBox(height: index == 0 ? 18 : 14),
+    itemBuilder: (context, index) => index == 0 ?
+      const FeaturedArticleCardShimmer() : const ArticleCardShimmer(),
+  );
 }
