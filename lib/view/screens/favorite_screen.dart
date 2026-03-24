@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import '../../models/article.dart';
 import '../../services/favorites_service.dart';
 import '../../util/cores.dart';
+import '../../util/page_navigation.dart';
 import '../shadows/bottom_box_shadow.dart';
 import '../widgets/article_card/article_card.dart';
-import 'article_screen.dart';
 
 class FavoritesScreen extends StatefulWidget {
   const FavoritesScreen({super.key});
@@ -119,12 +119,8 @@ class FavoritesScreenState extends State<FavoritesScreen> {
                               ArticleCard(
                                 article: article,
                                 onTap: () async {
-                                  await Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (_) =>
-                                          ArticleScreen(article: article),
-                                    ),
+                                  PageNavigation(context).pushArticlePage(
+                                    article
                                   );
                                   _loadFavorites();
                                 },
@@ -194,8 +190,7 @@ class FavoritesScreenState extends State<FavoritesScreen> {
             ),
             Padding(
               padding: EdgeInsetsGeometry.only(top: 8),
-              child: Text(
-                'Salve notícias para encontrá-las aqui depois.',
+              child: Text('Salve notícias para encontrá-las aqui depois.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 14,

@@ -3,9 +3,9 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import '../../models/article.dart';
 import '../../services/news_service.dart';
 import '../../util/cores.dart';
+import '../../util/page_navigation.dart';
 import '../widgets/article_card/article_card.dart';
 import '../widgets/featured_article/featured_article_card.dart';
-import 'article_screen.dart';
 import 'search_screen.dart';
 import '../widgets/article_card/article_card_shimmer.dart';
 import '../widgets/featured_article/featured_article_card_shimmer.dart';
@@ -78,8 +78,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 ),
               ),
               IconButton(
-                onPressed: () => Navigator.push(context,
-                  MaterialPageRoute(builder: (_) => const SearchScreen()),
+                onPressed: () => PageNavigation(context).pushPage(
+                  const SearchScreen(),
                 ),
                 icon: const Icon(Icons.search_rounded),
               ),
@@ -101,18 +101,18 @@ class _ExploreScreenState extends State<ExploreScreen> {
                         return FeaturedArticleCard(
                           topPadding: _separatorHeight,
                           article: item,
-                          onTap: () => Navigator.push(context, MaterialPageRoute(
-                            builder: (_) => ArticleScreen(article: item),
-                          )),
+                          onTap: () => PageNavigation(context).pushArticlePage(
+                            item
+                          ),
                         );
                       }
                       return Padding(
                         padding: const EdgeInsets.only(top: 14),
                         child: ArticleCard(
                           article: item,
-                          onTap: () => Navigator.push(context, MaterialPageRoute(
-                            builder: (_) => ArticleScreen(article: item),
-                          )),
+                          onTap: () => PageNavigation(context).pushArticlePage(
+                            item
+                          ),
                         ),
                       );
                     }

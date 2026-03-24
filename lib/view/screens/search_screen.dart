@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import '../../models/article.dart';
 import '../../services/news_service.dart';
 import '../../util/cores.dart';
+import '../../util/page_navigation.dart';
 import '../widgets/article_card/article_card.dart';
 import '../widgets/article_card/article_card_shimmer.dart';
-import 'article_screen.dart';
 
 class SearchScreen extends StatefulWidget {
   const SearchScreen({super.key});
@@ -97,9 +97,9 @@ class _SearchScreenState extends State<SearchScreen> {
                     final article = _results[index];
                     return ArticleCard(
                       article: article,
-                      onTap: () => Navigator.push(context, MaterialPageRoute(
-                        builder: (_) => ArticleScreen(article: article),
-                      )),
+                      onTap: () => PageNavigation(context).pushArticlePage(
+                        article,
+                      ),
                     );
                   },
                 ),

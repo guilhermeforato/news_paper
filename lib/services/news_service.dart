@@ -21,8 +21,6 @@ class NewsService {
     final Map<String, dynamic> data = jsonDecode(response.body);
     final List articles = data['articles'] ?? [];
 
-    print('Artigos recebidos: ${articles.length}');
-
     return articles.map((json) => Article.fromJson(json)).toList();
   }
 
