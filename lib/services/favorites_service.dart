@@ -3,22 +3,19 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../models/article.dart';
 
 class FavoritesService {
-  static const _key = 'favorite_articles';
+  static const String _key = 'favorite_articles';
 
   Future<List<Article>> getFavorites() async {
-    final prefs = await SharedPreferences.getInstance();
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
 
     try {
-      final raw = prefs.getString(_key);
-
-      if (raw == null || raw.isEmpty) {
-        return [];
-      }
-
+      final String raw = prefs.getString(_key) ?? '';
+      if (raw.isEmpty) return [];
       final List<dynamic> decoded = jsonDecode(raw);
       return decoded
-          .map((item) => Article.fromStoredJson(item as Map<String, dynamic>))
-          .toList();
+        .map((item) => Article.fromStoredJson(item as Map<String, dynamic>))
+        .toList()
+      ;
     } catch (e) {
       // Se houver dados antigos no formato StringList, limpa a chave.
       await prefs.remove(_key);
@@ -26,43 +23,27 @@ class FavoritesService {
     }
   }
 
-  Future<bool> isFavorite(String url) async {
-    final favorites = await getFavorites();
-    return favorites.any((article) => article.url == url);
-  }
+  Future<bool> isFavorite(String url) async => (
+    await getFavorites()
+  ).any((article) => article.url == url);
+
+  Future<void> removeFavorite(String url) async => await _persist(
+    (await getFavorites()).where((a) => a.url != url).toList()
+  );
 
   Future<void> toggleFavorite(Article article) async {
-    final prefs = await SharedPreferences.getInstance();
-    final favorites = await getFavorites();
+    final List<Article> favorites = await getFavorites();
 
-    final exists = favorites.any((item) => item.url == article.url);
-
-    List<Article> updated;
-
-    if (exists) {
-      updated = favorites.where((item) => item.url != article.url).toList();
+    if (favorites.any((a) => a.url == article.url)) {
+      await removeFavorite(article.url);
     } else {
-      updated = [...favorites, article];
+      await _persist([...favorites, article]);
     }
-
-    final encoded = jsonEncode(
-      updated.map((article) => article.toJson()).toList(),
-    );
-
-    await prefs.setString(_key, encoded);
   }
 
-  Future<void> removeFavorite(String url) async {
-    final prefs = await SharedPreferences.getInstance();
-    final favorites = await getFavorites();
-
-    // Remove o artigo com a URL correspondente da lista de favoritos.
-    final updated = favorites.where((article) => article.url != url).toList();
-
-    final encoded = jsonEncode(
-      updated.map((article) => article.toJson()).toList(),
-    );
-
-    await prefs.setString(_key, encoded);
-  }
+  Future<void> _persist(List<Article> articles) async => await (
+    await SharedPreferences.getInstance()
+  ).setString(_key,
+    jsonEncode(articles.map((a) => a.toJson()).toList()),
+  );
 }

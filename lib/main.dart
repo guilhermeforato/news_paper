@@ -1,14 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:newspaper/services/env_service.dart';
-import 'screens/home_shell.dart';
+import 'view/screens/home_shell.dart';
 
-Future<void> main() async {
+void main() {
   WidgetsFlutterBinding.ensureInitialized();
-
-  await EnvService.load();
-
-  print('API KEY: ${EnvService.newsApiKey}');
-
   runApp(const NewspaperApp());
 }
 
@@ -20,9 +14,7 @@ class NewspaperApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Newspaper',
-      theme: ThemeData(
-        useMaterial3: true,
-      ),
+      theme: ThemeData(useMaterial3: true),
       home: const HomeShell(),
     );
   }

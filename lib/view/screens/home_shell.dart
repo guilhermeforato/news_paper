@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../util/cores.dart';
+import '../shadows/bottom_box_shadow.dart';
 import 'explore_screen.dart';
 import 'favorite_screen.dart';
 
@@ -12,16 +14,16 @@ class HomeShell extends StatefulWidget {
 class _HomeShellState extends State<HomeShell> {
   int _currentIndex = 0;
 
-  // Permite acessar funcoes dentro do State do FavoritesScreen para atualizar a lista de favoritos quando o usuário navegar para a aba de favoritos
+  // Permite acessar funções dentro do State do FavoritesScreen para atualizar
+  // a lista de favoritos quando o usuário navegar para a aba de favoritos
   final GlobalKey<FavoritesScreenState> _favoritesKey =
-      GlobalKey<FavoritesScreenState>();
+    GlobalKey<FavoritesScreenState>();
 
   late final List<Widget> _screens;
 
   @override
   void initState() {
     super.initState();
-
     // Inicializa a lista de telas, passando a chave para o FavoritesScreen
     _screens = [const ExploreScreen(), FavoritesScreen(key: _favoritesKey)];
   }
@@ -36,7 +38,6 @@ class _HomeShellState extends State<HomeShell> {
             begin: const Offset(0.05, 0),
             end: Offset.zero,
           ).animate(animation);
-
           return SlideTransition(
             position: slide,
             child: FadeTransition(
@@ -54,10 +55,9 @@ class _HomeShellState extends State<HomeShell> {
         decoration: BoxDecoration(
           color: Colors.white,
           boxShadow: [
-            BoxShadow(
+            BottomBoxShadow(
               blurRadius: 20,
-              offset: const Offset(0, -4),
-              color: Colors.black.withValues(alpha: 0.06),
+              offset: const Offset(0, -4)
             ),
           ],
         ),
@@ -67,16 +67,17 @@ class _HomeShellState extends State<HomeShell> {
             setState(() {
               _currentIndex = index;
             });
-
             if (index == 1) {
-              await _favoritesKey.currentState?.refreshFavorites(); // Atualiza a lista de favoritos ao navegar para a aba de favoritos
+              // Atualiza a lista de favoritos ao
+              // navegar para a aba de favoritos
+              await _favoritesKey.currentState?.refreshFavorites;
             }
           },
           type: BottomNavigationBarType.fixed,
           backgroundColor: Colors.white,
           elevation: 0,
-          selectedItemColor: const Color(0xFF2D6BFF),
-          unselectedItemColor: Colors.black.withValues(alpha: 0.45),
+          selectedItemColor: Cores.primary,
+          unselectedItemColor: Cores.textMuted,
           selectedLabelStyle: const TextStyle(
             fontWeight: FontWeight.w700,
             fontSize: 12,

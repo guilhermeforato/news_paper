@@ -39,6 +39,7 @@ dependencies:
   shimmer: ^3.0.0
   flutter_native_splash: ^2.4.1
   shared_preferences: ^2.2.2
+  infinite_scroll_pagination: ^5.1.1
 
 
 dev_dependencies:
@@ -63,9 +64,7 @@ flutter:
   # the material Icons class.
   uses-material-design: true
   assets:
-    - .env
     - assets/images/new_logo.png
-    - env.json
 
   # To add assets to your application, add an assets section, like this:
   # assets:
