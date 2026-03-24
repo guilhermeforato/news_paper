@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import '../../models/article.dart';
 import '../../services/news_service.dart';
 import '../../util/cores.dart';
@@ -18,15 +19,18 @@ class ExploreScreen extends StatefulWidget {
 
 class _ExploreScreenState extends State<ExploreScreen> {
   final NewsService _newsService = NewsService();
-
-  final ScrollController _scrollController = ScrollController();
+  late final _pagingController = PagingController<int, Article>(
+    getNextPageKey: (state) =>
+      state.lastPageIsEmpty ? null : state.nextIntPageKey,
+    fetchPage: (pageKey) => _newsService.getTopHeadlines(
+      page: pageKey,
+      pageSize: _pageSize,
+    ),
+  );
 
   List<Article> _articles = [];
   bool _isLoading = true;
-  bool _isLoadingMore = false;
-  bool _hasMore = true; // Indica se ainda tem mais notícias para carregar
 
-  int _page = 1;
   final int _pageSize = 10;
   final double _topRightPadding = 20;
   final double _separatorHeight = 18;
@@ -35,7 +39,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
   void initState() {
     super.initState();
     _loadInitialArticles();
-    _scrollController.addListener(_onScroll);
   }
 
   @override
@@ -44,9 +47,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
       backgroundColor: Cores.screenBackground,
       body: SafeArea(
         child: _isLoading ? _buildLoadingState()
-            : _articles.isEmpty
-            ? const Center(child: Text('Nenhuma notícia encontrada'))
-            : _buildContent(context),
+          : _articles.isEmpty
+          ? const Center(child: Text('Nenhuma notícia encontrada'))
+          : _buildContent(context),
       ),
     );
   }
@@ -54,22 +57,17 @@ class _ExploreScreenState extends State<ExploreScreen> {
   @override
   void dispose() {
     // Evita memory leaks ao remover o listener do controlador de rolagem
-    _scrollController.removeListener(_onScroll);
-    _scrollController.dispose();
+    _pagingController.dispose();
     super.dispose();
   }
 
   Widget _buildContent(BuildContext context) {
-    final Article featured = _articles.first;
-    final List<Article> others =
-    _articles.length > 1 ? _articles.sublist(1) : <Article>[];
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
           padding: EdgeInsets.fromLTRB(
-              18, _topRightPadding, _topRightPadding, 0
+            18, _topRightPadding, _topRightPadding, 0
           ),
           child: Row(
             children: [
@@ -89,28 +87,38 @@ class _ExploreScreenState extends State<ExploreScreen> {
           ),
         ),
         Expanded(
-          child: ListView(
-            controller: _scrollController,
+          child: Padding(
             padding: EdgeInsets.all(_separatorHeight).copyWith(top: 0),
-            children: [
-              FeaturedArticleCard(
-                topPadding: _separatorHeight,
-                article: featured,
-                onTap: () => Navigator.push(context, MaterialPageRoute(
-                  builder: (_) => ArticleScreen(article: featured),
-                )),
-              ),
-              for(final article in others) Padding(
-                padding: const EdgeInsets.only(top: 14),
-                child: ArticleCard(
-                  article: article,
-                  onTap: () => Navigator.push(context, MaterialPageRoute(
-                    builder: (_) => ArticleScreen(article: article),
-                  )),
+            child: PagingListener(
+              controller: _pagingController,
+              builder: (context, state, fetchNextPage) =>
+                PagedListView<int, Article>(
+                  state: state,
+                  fetchNextPage: fetchNextPage,
+                  builderDelegate: PagedChildBuilderDelegate(
+                    itemBuilder: (context, item, index) {
+                      if (index == 0) {
+                        return FeaturedArticleCard(
+                          topPadding: _separatorHeight,
+                          article: item,
+                          onTap: () => Navigator.push(context, MaterialPageRoute(
+                            builder: (_) => ArticleScreen(article: item),
+                          )),
+                        );
+                      }
+                      return Padding(
+                        padding: const EdgeInsets.only(top: 14),
+                        child: ArticleCard(
+                          article: item,
+                          onTap: () => Navigator.push(context, MaterialPageRoute(
+                            builder: (_) => ArticleScreen(article: item),
+                          )),
+                        ),
+                      );
+                    }
+                  ),
                 ),
-              ),
-              // const ArticleCardShimmer(),
-            ],
+            ),
           ),
         ),
       ],
@@ -121,36 +129,19 @@ class _ExploreScreenState extends State<ExploreScreen> {
     setState(() {
       _isLoading = true;
     });
-
     try {
       final List<Article> articles = await _newsService.getTopHeadlines(
         page: 1,
         pageSize: _pageSize,
       );
-
       setState(() {
         _articles = articles;
-        _page = 1;
-        _hasMore = articles.length == _pageSize;
         _isLoading = false;
       });
     } catch (e) {
       setState(() {
         _isLoading = false;
       });
-    }
-  }
-
-  void _onScroll() {
-    if (!_scrollController.hasClients) return;
-
-    // Ponto máximo de rolagem (final da lista)
-    final maxScroll = _scrollController.position.maxScrollExtent;
-
-    final currentScroll = _scrollController.position.pixels;
-
-    if (currentScroll >= maxScroll - 300) {
-      _loadMoreArticles();
     }
   }
 
@@ -167,33 +158,5 @@ class _ExploreScreenState extends State<ExploreScreen> {
         return const ArticleCardShimmer();
       },
     );
-  }
-
-  Future<void> _loadMoreArticles() async {
-    if (_isLoadingMore || !_hasMore || _isLoading) return;
-
-    setState(() {
-      _isLoadingMore = true;
-    });
-
-    try {
-      final nextPage = _page + 1;
-
-      final newArticles = await _newsService.getTopHeadlines(
-        page: nextPage,
-        pageSize: _pageSize,
-      );
-
-      setState(() {
-        _articles.addAll(newArticles);
-        _page = nextPage;
-        _hasMore = newArticles.length == _pageSize;
-        _isLoadingMore = false;
-      });
-    } catch (e) {
-      setState(() {
-        _isLoadingMore = false;
-      });
-    }
   }
 }
