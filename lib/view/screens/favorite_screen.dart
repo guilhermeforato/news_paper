@@ -59,9 +59,7 @@ class FavoritesScreenState extends State<FavoritesScreen> {
 
     if (!mounted) return;
 
-    setState(() {
-      _favorites = updated;
-    });
+    setState(() => _favorites = updated);
   }
 
   @override
@@ -69,88 +67,80 @@ class FavoritesScreenState extends State<FavoritesScreen> {
     return Scaffold(
       backgroundColor: Cores.screenBackground,
       body: SafeArea(
-        child: _isLoading
-            ? const Center(child: CircularProgressIndicator())
-            : _favorites.isEmpty
-            ? _buildEmptyState()
-            : Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(18, 12, 18, 14),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text(
-                          'Favoritos',
-                          style: TextStyle(
-                            fontSize: 30,
-                            fontWeight: FontWeight.w900,
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.only(top: 6),
-                          child: Text(
-                            '${_favorites.length} ${_favorites.length == 1 ?
-                            'item salvo' : 'itens salvos'}',
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w600,
-                              color: Cores.textSource,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
+        child: _isLoading ? const Center(child: CircularProgressIndicator()) :
+          _favorites.isEmpty ? _buildEmptyState() :
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 18).copyWith(
+                    top: 12,
+                    bottom: 14
                   ),
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.only(top: 14),
-                      child: ListView.separated(
-                        padding: const EdgeInsets.fromLTRB(18, 0, 18, 18),
-                        itemCount: _favorites.length,
-                        separatorBuilder: (_, _) => const SizedBox(height: 14),
-                        itemBuilder: (BuildContext context, int index) {
-                          final Article article = _favorites[index];
-                          return Stack(
-                            children: [
-                              ArticleCard(
-                                article: article,
-                                onTap: () async {
-                                  PageNavigation(context).pushArticlePage(
-                                    article
-                                  );
-                                  _loadFavorites();
-                                },
-                              ),
-                              Positioned(
-                                top: 10,
-                                right: 10,
-                                child: Material(
-                                  color: Cores.textMuted,
-                                  shape: const CircleBorder(),
-                                  child: InkWell(
-                                    customBorder: const CircleBorder(),
-                                    onTap: () => _removeFavorite(article),
-                                    child: const Padding(
-                                      padding: EdgeInsets.all(8),
-                                      child: Icon(
-                                        Icons.close_rounded,
-                                        color: Colors.white,
-                                        size: 18,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          );
-                        },
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text('Favoritos',
+                        style: TextStyle(
+                          fontSize: 30,
+                          fontWeight: FontWeight.w900,
+                        ),
                       ),
+                      Padding(
+                        padding: const EdgeInsets.only(top: 6),
+                        child: Text(
+                          '${_favorites.length} ${_favorites.length == 1 ?
+                            'item salvo' : 'itens salvos'}',
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                            color: Cores.textSource,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: 14),
+                    child: ListView.separated(
+                      padding: const EdgeInsets.all(18).copyWith(top: 0),
+                      itemCount: _favorites.length,
+                      separatorBuilder: (_, _) => const SizedBox(height: 14),
+                      itemBuilder: (BuildContext context, int index) {
+                        final Article article = _favorites[index];
+                        return Stack(
+                          alignment: Alignment.topRight,
+                          children: [
+                            ArticleCard(
+                              article: article,
+                              onTap: () async {
+                                PageNavigation(context).pushArticlePage(
+                                  article
+                                );
+                                _loadFavorites();
+                              },
+                            ),
+                            IconButton(
+                              onPressed: () => _removeFavorite(article),
+                              icon: Icon(Icons.close_rounded),
+                              iconSize: 18,
+                              color: Colors.white,
+                              style: IconButton.styleFrom(
+                                backgroundColor: Cores.textMuted,
+                                minimumSize: Size.zero,
+                              ),
+                              // padding: EdgeInsets.all(8),
+                            ),
+                          ],
+                        );
+                      },
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
+            ),
       ),
     );
   }
