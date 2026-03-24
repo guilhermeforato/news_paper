@@ -21,8 +21,7 @@ class _SearchScreenState extends State<SearchScreen> {
   final SizedBox _separator = const SizedBox(height: 14);
   final StreamController<String> _queryController = StreamController<String>();
   late final Stream<List<Article>> _resultsStream;
-  List<Article>? _initialResults;
-  Timer? _debounce;
+  List<Article> _initialResults = [];
 
   @override
   void initState() {
@@ -36,7 +35,7 @@ class _SearchScreenState extends State<SearchScreen> {
 
         await for (final String query in _queryController.stream) {
           if (query.isEmpty) {
-            controller.add(_initialResults!);
+            controller.add(_initialResults);
             continue;
           }
           final List<Article> results = await _newsService.searchNews(query);
@@ -48,22 +47,17 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 
   void _onTextChanged(String value) {
-    _debounce?.cancel();
     if (value.trim().isEmpty) {
-      if (_initialResults != null) _queryController.add('');
+      if (_initialResults.isNotEmpty) _queryController.add('');
       return;
     }
-    _debounce = Timer(
-      const Duration(milliseconds: 500),
-      () => _queryController.add(value.trim()),
-    );
+    _queryController.add(value.trim());
   }
 
   @override
   void dispose() {
     _valueController.dispose();
     _queryController.close();
-    _debounce?.cancel();
     super.dispose();
   }
 
