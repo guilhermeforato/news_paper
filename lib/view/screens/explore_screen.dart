@@ -101,18 +101,14 @@ class _ExploreScreenState extends State<ExploreScreen> {
                         return FeaturedArticleCard(
                           topPadding: _separatorHeight,
                           article: item,
-                          onTap: () => PageNavigation(context).pushArticlePage(
-                            item
-                          ),
+                          onTap: () => _pushArticlePage(item),
                         );
                       }
                       return Padding(
                         padding: const EdgeInsets.only(top: 14),
                         child: ArticleCard(
                           article: item,
-                          onTap: () => PageNavigation(context).pushArticlePage(
-                            item
-                          ),
+                          onTap: () => _pushArticlePage(item),
                         ),
                       );
                     }
@@ -123,6 +119,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
         ),
       ],
     );
+  }
+
+  void _pushArticlePage(Article article) {
+    PageNavigation(context).pushArticlePage(article);
   }
 
   Future<void> _loadInitialArticles() async {
