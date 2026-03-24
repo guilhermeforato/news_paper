@@ -19,6 +19,10 @@ class FavoritesScreenState extends State<FavoritesScreen> {
   List<Article> _favorites = []; // Lista de notícias favoritas carregadas
   bool _isLoading = true;
 
+  // Reatualiza a tela de favoritos, útil para ser chamada após adicionar ou
+  // remover um favorito em outras telas
+  Future<void> get refreshFavorites async => await _loadFavorites();
+
   @override
   void initState() {
     super.initState();
@@ -44,12 +48,6 @@ class FavoritesScreenState extends State<FavoritesScreen> {
       _favorites = favoriteGet;
       _isLoading = false;
     });
-  }
-
-  // Reatualiza a tela de favoritos, útil para ser chamada após adicionar ou
-  // remover um favorito em outras telas
-  Future<void> refreshFavorites() async {
-    await _loadFavorites();
   }
 
   Future<void> _removeFavorite(Article article) async {

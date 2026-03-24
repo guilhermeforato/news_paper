@@ -70,7 +70,7 @@ class _HomeShellState extends State<HomeShell> {
             if (index == 1) {
               // Atualiza a lista de favoritos ao
               // navegar para a aba de favoritos
-              await _favoritesKey.currentState?.refreshFavorites();
+              await _favoritesKey.currentState?.refreshFavorites;
             }
           },
           type: BottomNavigationBarType.fixed,
