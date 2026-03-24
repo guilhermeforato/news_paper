@@ -36,7 +36,7 @@ class FavoritesScreenState extends State<FavoritesScreen> {
   }
 
   Future<void> _loadFavorites() async {
-    final favoriteGet = await _favoritesService.getFavorites();
+    final List<Article> favoriteGet = await _favoritesService.getFavorites();
 
     if (!mounted) return;
 
@@ -57,7 +57,7 @@ class FavoritesScreenState extends State<FavoritesScreen> {
 
     await _favoritesService.removeFavorite(article.url);
 
-    final updated = await _favoritesService.getFavorites();
+    final List<Article> updated = await _favoritesService.getFavorites();
 
     if (!mounted) return;
 
@@ -107,13 +107,13 @@ class FavoritesScreenState extends State<FavoritesScreen> {
                   ),
                   Expanded(
                     child: Padding(
-                      padding: EdgeInsetsGeometry.only(top: 14),
+                      padding: const EdgeInsets.only(top: 14),
                       child: ListView.separated(
                         padding: const EdgeInsets.fromLTRB(18, 0, 18, 18),
                         itemCount: _favorites.length,
                         separatorBuilder: (_, _) => const SizedBox(height: 14),
-                        itemBuilder: (context, index) {
-                          final article = _favorites[index];
+                        itemBuilder: (BuildContext context, int index) {
+                          final Article article = _favorites[index];
                           return Stack(
                             children: [
                               ArticleCard(
@@ -181,7 +181,7 @@ class FavoritesScreenState extends State<FavoritesScreen> {
               ),
             ),
             Padding(
-              padding: EdgeInsetsGeometry.only(top: 18),
+              padding: const EdgeInsets.only(top: 18),
               child: const Text(
                 'Nenhum favorito ainda',
                 textAlign: TextAlign.center,
@@ -189,7 +189,7 @@ class FavoritesScreenState extends State<FavoritesScreen> {
               ),
             ),
             Padding(
-              padding: EdgeInsetsGeometry.only(top: 8),
+              padding: const EdgeInsets.only(top: 8),
               child: Text('Salve notícias para encontrá-las aqui depois.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
