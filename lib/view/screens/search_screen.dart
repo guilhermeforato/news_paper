@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import '../../models/article.dart';
 import '../../services/news_service.dart';
@@ -14,39 +16,40 @@ class SearchScreen extends StatefulWidget {
 }
 
 class _SearchScreenState extends State<SearchScreen> {
-  final TextEditingController _controller = TextEditingController();
+  final TextEditingController _valueController = TextEditingController();
   final NewsService _newsService = NewsService();
   final SizedBox _separator = const SizedBox(height: 14);
+  final StreamController<String> _queryController = StreamController<String>();
+  late final Stream<List<Article>> _resultsStream;
 
-  List<Article> _results = [];
-  bool _loading = false;
-  String _query = '';
+  @override
+  void initState() {
+    super.initState();
+    _resultsStream = Stream<List<Article>>.multi(
+      (MultiStreamController<List<Article>> controller) async {
+        final List<Article> initial =
+          await _newsService.getTopHeadlines(page: 1, pageSize: 10);
+        controller.add(initial);
 
-  Future<void> _search() async {
-    final String query = _controller.text.trim();
+        await for (final String query in _queryController.stream) {
+          final List<Article> results = await _newsService.searchNews(query);
+          controller.add(results);
+        }
+        controller.close();
+      },
+    );
+  }
+
+  void _search() {
+    final String query = _valueController.text.trim();
     if (query.isEmpty) return;
-
-    setState(() {
-      _loading = true;
-      _query = query;
-    });
-
-    try {
-      final results = await _newsService.searchNews(query);
-
-      setState(() {
-        _results = results;
-      });
-    } finally {
-      setState(() {
-        _loading = false;
-      });
-    }
+    _queryController.add(query);
   }
 
   @override
   void dispose() {
-    _controller.dispose();
+    _valueController.dispose();
+    _queryController.close();
     super.dispose();
   }
 
@@ -60,7 +63,7 @@ class _SearchScreenState extends State<SearchScreen> {
         child: Column(
           children: [
             TextField(
-              controller: _controller,
+              controller: _valueController,
               textInputAction: TextInputAction.search,
               onSubmitted: (_) => _search(),
               decoration: InputDecoration(
@@ -80,26 +83,38 @@ class _SearchScreenState extends State<SearchScreen> {
             ),
             Expanded(
               child: Padding(
-                padding: const EdgeInsetsGeometry.only(top: 16),
-                child: _loading ? ListView.separated(
-                  itemCount: 4,
-                  separatorBuilder: (_, _) => _separator,
-                  itemBuilder: (_, _) => const ArticleCardShimmer(),
-                ) : _results.isEmpty ? Center(
-                  child: Text(_query.isEmpty
-                    ? 'Pesquise por notícias' // mudar deixar mais bonito
-                    : 'Nenhum resultado encontrado',
-                  ),
-                ) : ListView.separated(
-                  itemCount: _results.length,
-                  separatorBuilder: (_, _) => _separator,
-                  itemBuilder: (context, index) {
-                    final article = _results[index];
-                    return ArticleCard(
-                      article: article,
-                      onTap: () => PageNavigation(context).pushArticlePage(
-                        article,
-                      ),
+                padding: const EdgeInsets.only(top: 16),
+                child: StreamBuilder<List<Article>>(
+                  stream: _resultsStream,
+                  builder: (BuildContext context,
+                    AsyncSnapshot<List<Article>> snapshot,
+                  ) {
+                    if (snapshot.connectionState == ConnectionState.waiting) {
+                      return ListView.separated(
+                        itemCount: 4,
+                        separatorBuilder: (_, _) => _separator,
+                        itemBuilder: (_, _) => const ArticleCardShimmer(),
+                      );
+                    }
+                    if (!snapshot.hasData) {
+                      return const Center(child: Text('Pesquise por notícias'));
+                    }
+                    if (snapshot.data!.isEmpty) {
+                      return const Center(
+                        child: Text('Nenhum resultado encontrado'),
+                      );
+                    }
+                    return ListView.separated(
+                      itemCount: snapshot.data!.length,
+                      separatorBuilder: (_, _) => _separator,
+                      itemBuilder: (BuildContext context, int index) {
+                        final Article article = snapshot.data![index];
+                        return ArticleCard(
+                          article: article,
+                          onTap: () => PageNavigation(context)
+                            .pushArticlePage(article),
+                        );
+                      },
                     );
                   },
                 ),
